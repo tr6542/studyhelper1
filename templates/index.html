@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Helper</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Study Helper</h1>
+      <p>Add your notes, explain the ideas in your own words, and see what to improve.</p>
+    </header>
+
+    <form id="notes-form">
+      <h2>Your notes</h2>
+
+      <label for="files">Files</label>
+      <input id="files" name="files" type="file" multiple
+             accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.docx,.txt,.md">
+      <p class="hint">PDFs, photos, Word documents or text files. You can pick several.</p>
+
+      <label for="doc-link">Google Docs link</label>
+      <input id="doc-link" name="doc_link" type="url" placeholder="https://docs.google.com/document/d/...">
+      <p class="hint">Sharing must be set to "Anyone with the link".</p>
+
+      <label for="text">Pasted text</label>
+      <textarea id="text" name="text" rows="5"></textarea>
+
+      <div class="row">
+        <label for="count">Questions</label>
+        <select id="count" name="count">
+          <option>3</option>
+          <option selected>5</option>
+          <option>8</option>
+        </select>
+        <button type="submit">Create questions</button>
+      </div>
+      <p class="status" role="status"></p>
+    </form>
+
+    <section id="questions" aria-label="Practice questions"></section>
+  </main>
+
+  <!-- script.js copies this once for every question. -->
+  <template id="question-template">
+    <form class="question">
+      <p class="topic"></p>
+      <h2></h2>
+      <textarea rows="7" aria-label="Your explanation" placeholder="Explain it in your own words"></textarea>
+      <div class="row">
+        <button type="submit">Get feedback</button>
+      </div>
+      <p class="status" role="status"></p>
+      <div class="feedback" hidden></div>
+    </form>
+  </template>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
